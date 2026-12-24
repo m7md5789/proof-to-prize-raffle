@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JACKPOT | مسابقة القسائم</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23f6b91a%22/><text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-size=%2238%22 fill=%22%2317120a%22 font-family=%22Arial%22 font-weight=%22700%22>J</text></svg>" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <button class="icon-button" id="menuButton" aria-label="القائمة">☰</button>
+      <div class="brand">
+        <span class="brand-mark">J</span>
+        <span>JACKPOT</span>
+      </div>
+      <div class="wallet">
+        <span>الرصيد</span>
+        <strong id="walletBalance">250 ج.م</strong>
+      </div>
+    </header>
+
+    <main>
+      <section class="round-card">
+        <div class="round-status">
+          <span class="live-dot"></span>
+          <span>جولة مباشرة</span>
+          <strong id="roundNumber">#1001</strong>
+        </div>
+
+        <div class="jackpot">
+          <span>قيمة الجائزة</span>
+          <strong><span id="jackpotAmount">10,000</span> ج.م</strong>
+        </div>
+
+        <div class="countdown" id="countdown" aria-live="polite">30</div>
+        <p class="countdown-label">ثانية قبل القرعة</p>
+
+        <div class="ticket-progress">
+          <div class="progress-meta">
+            <span id="ticketCountLabel">1,284 قسيمة مشتركة</span>
+            <span id="remainingTicketsLabel">716 متبقية</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="ticketProgress"></div>
+          </div>
+        </div>
+
+        <button class="primary-button" id="buyTicketButton">
+          اشترِ قسيمة — 5 ج.م
+        </button>
+      </section>
+
+      <section class="stats-grid">
+        <article>
+          <span class="stat-icon ticket-icon">T</span>
+          <div>
+            <span>قسائمي</span>
+            <strong id="ownedTickets">3</strong>
+          </div>
+        </article>
+        <article>
+          <span class="stat-icon win-icon">★</span>
+          <div>
+            <span>قسائم الفوز</span>
+            <strong id="winningTickets">0</strong>
+          </div>
+        </article>
+        <article>
+          <span class="stat-icon round-icon">◎</span>
+          <div>
+            <span>جولات اليوم</span>
+            <strong>1000</strong>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="winnersPanel">
+        <div class="panel-heading">
+          <h2>الفائزون الحاليون</h2>
+          <span class="duration">30 ثانية</span>
+        </div>
+        <div id="winnersList" class="winners-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>قسائم الفوز</h2>
+          <button class="text-button" id="withdrawAllButton">سحب الكل</button>
+        </div>
+        <div id="winningTicketsList" class="winning-tickets-list">
+          <div class="empty-state">لا توجد قسائم ربح حتى الآن</div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active"><span>⌂</span>الرئيسية</button>
+      <button class="nav-item" id="historyNav"><span>◷</span>السجل</button>
+      <button class="nav-item" id="withdrawNav"><span>↙</span>السحب</button>
+      <button class="nav-item" id="profileNav"><span>♙</span>حسابي</button>
+    </nav>
+
+    <dialog id="withdrawDialog">
+      <form method="dialog" id="withdrawForm">
+        <div class="dialog-heading">
+          <h2>طلب سحب</h2>
+          <button class="dialog-close" value="cancel" aria-label="إغلاق">×</button>
+        </div>
+        <p class="withdraw-ticket" id="withdrawTicketText"></p>
+        <label>
+          رقم كاش / محفظة
+          <input id="cashNumber" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" required />
+        </label>
+        <div class="withdraw-summary">
+          <span>المبلغ القابل للسحب</span>
+          <strong id="withdrawAmount">200 ج.م</strong>
+        </div>
+        <button class="primary-button" value="default">إرسال طلب السحب</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
